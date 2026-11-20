@@ -1,4 +1,8 @@
-from pydantic import BaseModel, ConfigDict, Field
+from typing import Optional
+
+# NOTE: uses the pydantic v1 API (available as `pydantic.v1` in pydantic>=1.10.17 and 2.x)
+# so this package can share an environment with tools pinned to `pydantic<2` (e.g. ngen-cal).
+from pydantic.v1 import BaseModel, Field
 
 __all__ = ["TopoflowGlacierConfig"]
 
@@ -9,16 +13,18 @@ class TopoflowGlacierConfig(BaseModel):
     # -----------------------
     # Required configuration
     # -----------------------
-    model_config = ConfigDict(arbitrary_types_allowed=True)
+    class Config:
+        arbitrary_types_allowed = True
+
     site_prefix: str = Field(description="File prefix for the study site")
     forcing_file: str = Field(description="The forcing .csv file to be used")
     dt: int = Field(ge=0, description="Timestep for snowmelt process [hour]")
-    start_time: str | None = Field(
+    start_time: Optional[str] = Field(
         default=None,
         description="(Optional) Start time [YYYYMMDDHH]. Ignored when provided via ngen realization."
     )
 
-    end_time: str | None = Field(
+    end_time: Optional[str] = Field(
         default=None,
         description="(Optional) End time [YYYYMMDDHH]. Ignored when provided via ngen realization."
     )

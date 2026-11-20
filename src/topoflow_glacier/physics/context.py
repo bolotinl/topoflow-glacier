@@ -3,7 +3,8 @@ from __future__ import annotations
 from collections.abc import Iterable, Iterator
 
 import numpy as np
-from pydantic import BaseModel, ConfigDict
+# NOTE: pydantic v1 API; see note in topoflow_glacier/bmi/config.py
+from pydantic.v1 import BaseModel
 
 import logging
 LOG = logging.getLogger("TFGLACR")
@@ -19,7 +20,9 @@ def _ensure(condition: bool, message: str) -> None:
 class Var(BaseModel):
     """Context variable representation."""
 
-    model_config = ConfigDict(arbitrary_types_allowed=True)
+    class Config:
+        arbitrary_types_allowed = True
+
     name: str
     unit: str
     value: np.ndarray

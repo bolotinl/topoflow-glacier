@@ -454,7 +454,7 @@ class BmiTopoflowGlacier(BmiBase):
             if key in cfg_dict and cfg_dict[key] is not None and not isinstance(cfg_dict[key], str):
                 cfg_dict[key] = str(cfg_dict[key])
 
-        self.cfg: TopoflowGlacierConfig = TopoflowGlacierConfig.model_validate(cfg_dict)
+        self.cfg: TopoflowGlacierConfig = TopoflowGlacierConfig.parse_obj(cfg_dict)
 
         # --- constants & unit helpers ---
         self.hours_per_day = np.float64(24)

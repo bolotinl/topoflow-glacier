@@ -20,7 +20,7 @@ name = "topoflow_glacier"
 dynamic = ["version"]
 description = "A glacier module from topoflow"
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.9"
 license = { file = "LICENSE" }
 authors = [
   { name = "Tadd Bindas", email = "tadd.bindas@ertcorp.com" },
@@ -31,17 +31,15 @@ maintainers = [
   { name = "Tadd Bindas", email = "tadd.bindas@ertcorp.com" }
 ]
 
+# NOTE: runtime deps are kept compatible with python 3.9 and `pydantic<2` so the
+# package can be installed alongside ngen / ngen-cal (see `pydantic.v1` usage).
 dependencies = [
   "bmipy==2.0.1",
-  "matplotlib~=3.10.6",
   "numpy==1.26.4",
-  "pandas~=2.3.3",
-  "pydantic>=2.12,<3",
-  "pyprojroot==0.3.0",
-  "python-dotenv~=1.2.1",
+  "pandas>=2.0,<2.4",
+  "pydantic>=1.10.17,<3",
   "pyyaml==6.0.3",
-  "timezonefinder>=8.0.0",
-  "gs==1.1.1",
+  "timezonefinder>=6.5",
 ]
 
 [project.optional-dependencies]
@@ -59,10 +57,14 @@ dev = [
   "ty==0.0.1-alpha.14"
 ]
 examples = [
+    "matplotlib>=3.8",
+    "python-dotenv>=1.0",
+    "gs==1.1.1",
     "ipykernel==6.29.5",
     "jupyterlab==4.4.3"
 ]
 tests = [
+    "pyprojroot==0.3.0",
     "pytest==8.4.1",
     "pytest-cov==6.1.1",
 ]
@@ -125,7 +127,7 @@ convention = "numpy"
 "src/topoflow_glacier/physics/solar_funcs.py" = ["D102"] # missing public docstrings
 
 [tool.mypy]
-python_version = "3.11"
+python_version = "3.9"
 warn_return_any = false
 disallow_any_unimported = false
 warn_unused_configs = true
