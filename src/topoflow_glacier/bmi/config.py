@@ -29,16 +29,23 @@ class TopoflowGlacierConfig(BaseModel):
         description="(Optional) End time [YYYYMMDDHH]. Ignored when provided via ngen realization."
     )
     da: float = Field(description="The drainage area of the modeled reach [km2]")
-    slope: float = Field(description="The slope of the catchment [m km-1]")
-    lat: float = Field(description="Latitude of the centroid of the catchment")
-    lon: float = Field(description="Longitude of the centroid of the catchment")
+    slope: float = Field(
+        description="Mean terrain slope of the catchment as rise / run [m m-1]. "
+        "The slope angle is computed as arctan(slope)."
+    )
+    lat: float = Field(description="Latitude of the centroid of the catchment [decimal degrees]")
+    lon: float = Field(
+        description="Longitude of the centroid of the catchment [decimal degrees, negative west]"
+    )
     h0_snow: float = Field(description="Initial depth of snow [m]")
     h0_ice: float = Field(description="Initial depth of ice [m]")
     h0_swe: float = Field(description="Initial depth of snow water equivalent (SWE) [m]")
     h0_iwe: float = Field(description="Initial depth of ice water equivalent (IWE) [m]")
     elev: float = Field(description="Average watershed elevation [m]")
     T_rain_snow: float = Field(1.0, description="Degree-day temperature parameter (degree C)")
-    aspect: float = Field(0.0, description="Aspect angle for each catchment")
+    aspect: float = Field(
+        0.0, description="Aspect angle of the catchment [radians, clockwise from north]"
+    )
     dust_atten: float = Field(
         0.08, ge=0.0, le=0.2, description="Atmosphere aerosol dust reduction of transmittance"
     )
